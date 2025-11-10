@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8f112ae94a51c2436f214cb9f3822ca4 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; 
+            bottom: 50px; right: 50px; width: 180px; height: 140px; 
+            background-color: white; border:2px solid grey; z-index:9999; 
+            font-size:14px; padding: 10px">
+<h4 style="margin-top:0">Zone Types</h4>
+<p><i class="fa fa-circle" style="color:blue"></i> Office</p>
+<p><i class="fa fa-circle" style="color:green"></i> Residential</p>
+<p><i class="fa fa-circle" style="color:red"></i> Leisure</p>
+</div>
+    
+            <div class="folium-map" id="map_8f112ae94a51c2436f214cb9f3822ca4" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8f112ae94a51c2436f214cb9f3822ca4 = L.map(
+                "map_8f112ae94a51c2436f214cb9f3822ca4",
+                {
+                    center: [18.54485, 73.86398333333332],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_3213ef3db5e7a90a043f660023dfa40e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3213ef3db5e7a90a043f660023dfa40e.addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var circle_marker_9cd37555b9bd3487ee60d48a5ee24f4d = L.circleMarker(
+                [18.5204, 73.8567],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_bf54f984a1000e418dacd987e9312181 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7b796f041f7c98d9deaabdce6f1e6047 = $(`<div id="html_7b796f041f7c98d9deaabdce6f1e6047" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Pune IT Park</h4>         <hr>         <b>📍 Actual Type:</b> Office<br>         <b>🤖 RF Prediction:</b> Office<br>         <b>🗺️ K-Means Cluster:</b> 1<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 18.0%<br>         • Residential: 68.0%<br>         • Leisure: 14.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 12<br>         • Residential: 70<br>         • Leisure: 30<br>         • Service: 4<br>         • Parks: 0<br>         <hr>         <b>🚗 Traffic Ratio:</b> 1.00<br>         <b>⚡ Current Speed:</b> 15 km/h     </div>     </div>`)[0];
+                popup_bf54f984a1000e418dacd987e9312181.setContent(html_7b796f041f7c98d9deaabdce6f1e6047);
+            
+        
+
+        circle_marker_9cd37555b9bd3487ee60d48a5ee24f4d.bindPopup(popup_bf54f984a1000e418dacd987e9312181)
+        ;
+
+        
+    
+    
+            circle_marker_9cd37555b9bd3487ee60d48a5ee24f4d.bindTooltip(
+                `<div>
+                     Pune IT Park - Office
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_394e4230d4759c1e5b98bc5b2bc77bab = L.marker(
+                [18.5204, 73.8567],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_ee53d0ab7c2f5bd0592fa7a7fcabd8c9 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: blue; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Pune IT Park\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_394e4230d4759c1e5b98bc5b2bc77bab.setIcon(div_icon_ee53d0ab7c2f5bd0592fa7a7fcabd8c9);
+            
+    
+            var circle_marker_7eda15cb84c65b48c0cefaa94babdb96 = L.circleMarker(
+                [18.5913, 73.7389],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_92d6cd633467472e4d9d726ee8af5650 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_057e3fbd8f8a9c13b6ed24d65ceefc88 = $(`<div id="html_057e3fbd8f8a9c13b6ed24d65ceefc88" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Hinjewadi Tech Hub</h4>         <hr>         <b>📍 Actual Type:</b> Office<br>         <b>🤖 RF Prediction:</b> Office<br>         <b>🗺️ K-Means Cluster:</b> 0<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 14.0%<br>         • Residential: 77.0%<br>         • Leisure: 9.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 9<br>         • Residential: 0<br>         • Leisure: 85<br>         • Service: 8<br>         • Parks: 0<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.83<br>         <b>⚡ Current Speed:</b> 24 km/h     </div>     </div>`)[0];
+                popup_92d6cd633467472e4d9d726ee8af5650.setContent(html_057e3fbd8f8a9c13b6ed24d65ceefc88);
+            
+        
+
+        circle_marker_7eda15cb84c65b48c0cefaa94babdb96.bindPopup(popup_92d6cd633467472e4d9d726ee8af5650)
+        ;
+
+        
+    
+    
+            circle_marker_7eda15cb84c65b48c0cefaa94babdb96.bindTooltip(
+                `<div>
+                     Hinjewadi Tech Hub - Office
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_37b21a3558e62f014fc30b915b6f2bb8 = L.marker(
+                [18.5913, 73.7389],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_e7cf24889adcfbfb87209a3817c74c6d = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: blue; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Hinjewadi Tech \n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_37b21a3558e62f014fc30b915b6f2bb8.setIcon(div_icon_e7cf24889adcfbfb87209a3817c74c6d);
+            
+    
+            var circle_marker_d9543b0808ee883d89302fd5eb3709fd = L.circleMarker(
+                [18.5515, 73.9475],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_9477af25c103d1aee626b6d1aa67a93f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b8389f9548ae46836a618d92baa91d28 = $(`<div id="html_b8389f9548ae46836a618d92baa91d28" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Kharadi IT Park</h4>         <hr>         <b>📍 Actual Type:</b> Office<br>         <b>🤖 RF Prediction:</b> Office<br>         <b>🗺️ K-Means Cluster:</b> 0<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 20.0%<br>         • Residential: 73.0%<br>         • Leisure: 7.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 21<br>         • Residential: 0<br>         • Leisure: 63<br>         • Service: 2<br>         • Parks: 2<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.80<br>         <b>⚡ Current Speed:</b> 24 km/h     </div>     </div>`)[0];
+                popup_9477af25c103d1aee626b6d1aa67a93f.setContent(html_b8389f9548ae46836a618d92baa91d28);
+            
+        
+
+        circle_marker_d9543b0808ee883d89302fd5eb3709fd.bindPopup(popup_9477af25c103d1aee626b6d1aa67a93f)
+        ;
+
+        
+    
+    
+            circle_marker_d9543b0808ee883d89302fd5eb3709fd.bindTooltip(
+                `<div>
+                     Kharadi IT Park - Office
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_16a8ca84f9d81beeb86778ff2c3ce2b8 = L.marker(
+                [18.5515, 73.9475],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_83e8ebdd213d991a4e74a8b7d533b747 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: blue; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Kharadi IT Park\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_16a8ca84f9d81beeb86778ff2c3ce2b8.setIcon(div_icon_83e8ebdd213d991a4e74a8b7d533b747);
+            
+    
+            var circle_marker_32b45191cc8bcb81da33de245699a509 = L.circleMarker(
+                [18.5157, 73.9294],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_2523f15d0ec7750342d350360b8a9f35 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_175fd798d9d076e267eb673ff31cf39c = $(`<div id="html_175fd798d9d076e267eb673ff31cf39c" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Magarpatta City</h4>         <hr>         <b>📍 Actual Type:</b> Office<br>         <b>🤖 RF Prediction:</b> Office<br>         <b>🗺️ K-Means Cluster:</b> 2<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 28.0%<br>         • Residential: 50.0%<br>         • Leisure: 22.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 32<br>         • Residential: 12<br>         • Leisure: 29<br>         • Service: 10<br>         • Parks: 6<br>         <hr>         <b>🚗 Traffic Ratio:</b> 1.00<br>         <b>⚡ Current Speed:</b> 21 km/h     </div>     </div>`)[0];
+                popup_2523f15d0ec7750342d350360b8a9f35.setContent(html_175fd798d9d076e267eb673ff31cf39c);
+            
+        
+
+        circle_marker_32b45191cc8bcb81da33de245699a509.bindPopup(popup_2523f15d0ec7750342d350360b8a9f35)
+        ;
+
+        
+    
+    
+            circle_marker_32b45191cc8bcb81da33de245699a509.bindTooltip(
+                `<div>
+                     Magarpatta City - Office
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_cb1abe2a48a0f58392b47254f04a45d5 = L.marker(
+                [18.5157, 73.9294],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_5d1acba1cebdb9c1d0ba6bee4a35b095 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: blue; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Magarpatta City\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_cb1abe2a48a0f58392b47254f04a45d5.setIcon(div_icon_5d1acba1cebdb9c1d0ba6bee4a35b095);
+            
+    
+            var circle_marker_df30604ee54459c108ae5bf39a3b640e = L.circleMarker(
+                [18.5362, 73.8958],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_2a920a6900e3ad6702374e77b6a58fd3 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_90f5aed1b644df245b4dc075bfe5b3c0 = $(`<div id="html_90f5aed1b644df245b4dc075bfe5b3c0" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Koregaon Park Residential</h4>         <hr>         <b>📍 Actual Type:</b> Residential<br>         <b>🤖 RF Prediction:</b> Residential<br>         <b>🗺️ K-Means Cluster:</b> 1<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 12.0%<br>         • Residential: 15.0%<br>         • Leisure: 73.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 12<br>         • Residential: 58<br>         • Leisure: 32<br>         • Service: 5<br>         • Parks: 0<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.80<br>         <b>⚡ Current Speed:</b> 20 km/h     </div>     </div>`)[0];
+                popup_2a920a6900e3ad6702374e77b6a58fd3.setContent(html_90f5aed1b644df245b4dc075bfe5b3c0);
+            
+        
+
+        circle_marker_df30604ee54459c108ae5bf39a3b640e.bindPopup(popup_2a920a6900e3ad6702374e77b6a58fd3)
+        ;
+
+        
+    
+    
+            circle_marker_df30604ee54459c108ae5bf39a3b640e.bindTooltip(
+                `<div>
+                     Koregaon Park Residential - Residential
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_c4098096cccebce95bb8f583167e6880 = L.marker(
+                [18.5362, 73.8958],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_9c9aaac5e6649f45553f313c5c08d0ed = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: green; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Koregaon Park R\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_c4098096cccebce95bb8f583167e6880.setIcon(div_icon_9c9aaac5e6649f45553f313c5c08d0ed);
+            
+    
+            var circle_marker_6a79c46386e843d56b0bd5cf9f11659f = L.circleMarker(
+                [18.559, 73.7789],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_a7ace434bb995a5654cb8e60fcda6bf5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_17fa304aef5da624fd9887ce666c5d5d = $(`<div id="html_17fa304aef5da624fd9887ce666c5d5d" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Baner Residential</h4>         <hr>         <b>📍 Actual Type:</b> Residential<br>         <b>🤖 RF Prediction:</b> Office<br>         <b>🗺️ K-Means Cluster:</b> 1<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 31.0%<br>         • Residential: 42.0%<br>         • Leisure: 27.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 1<br>         • Residential: 48<br>         • Leisure: 55<br>         • Service: 8<br>         • Parks: 0<br>         <hr>         <b>🚗 Traffic Ratio:</b> 1.00<br>         <b>⚡ Current Speed:</b> 26 km/h     </div>     </div>`)[0];
+                popup_a7ace434bb995a5654cb8e60fcda6bf5.setContent(html_17fa304aef5da624fd9887ce666c5d5d);
+            
+        
+
+        circle_marker_6a79c46386e843d56b0bd5cf9f11659f.bindPopup(popup_a7ace434bb995a5654cb8e60fcda6bf5)
+        ;
+
+        
+    
+    
+            circle_marker_6a79c46386e843d56b0bd5cf9f11659f.bindTooltip(
+                `<div>
+                     Baner Residential - Office
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0e3323768fe103c8267f026dc9086570 = L.marker(
+                [18.559, 73.7789],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_4441da9afc7ff48e128a6fd86c395119 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: blue; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Baner Residenti\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_0e3323768fe103c8267f026dc9086570.setIcon(div_icon_4441da9afc7ff48e128a6fd86c395119);
+            
+    
+            var circle_marker_39fbaeae3fa9002092e110aa6162e986 = L.circleMarker(
+                [18.5642, 73.8077],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_80bb7e99ebc10c77e1a984f6d1f46c06 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c53f8f38be56a91f796637e22c69bc89 = $(`<div id="html_c53f8f38be56a91f796637e22c69bc89" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Aundh Residential</h4>         <hr>         <b>📍 Actual Type:</b> Residential<br>         <b>🤖 RF Prediction:</b> Leisure<br>         <b>🗺️ K-Means Cluster:</b> 1<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 67.0%<br>         • Residential: 22.0%<br>         • Leisure: 11.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 12<br>         • Residential: 62<br>         • Leisure: 37<br>         • Service: 1<br>         • Parks: 4<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.77<br>         <b>⚡ Current Speed:</b> 17 km/h     </div>     </div>`)[0];
+                popup_80bb7e99ebc10c77e1a984f6d1f46c06.setContent(html_c53f8f38be56a91f796637e22c69bc89);
+            
+        
+
+        circle_marker_39fbaeae3fa9002092e110aa6162e986.bindPopup(popup_80bb7e99ebc10c77e1a984f6d1f46c06)
+        ;
+
+        
+    
+    
+            circle_marker_39fbaeae3fa9002092e110aa6162e986.bindTooltip(
+                `<div>
+                     Aundh Residential - Leisure
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d59855842b775b46e1af25a326c4809e = L.marker(
+                [18.5642, 73.8077],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_2f2fe8e3f5e6eb3a31a36fd910a9d695 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: red; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Aundh Residenti\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_d59855842b775b46e1af25a326c4809e.setIcon(div_icon_2f2fe8e3f5e6eb3a31a36fd910a9d695);
+            
+    
+            var circle_marker_2f23d41fd4d19ffb77273493ccba8250 = L.circleMarker(
+                [18.5484, 73.9062],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_f99baf245b042f4e35617274f155e07b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e070235e2df2776207ddce32da9d26b9 = $(`<div id="html_e070235e2df2776207ddce32da9d26b9" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Kalyani Nagar</h4>         <hr>         <b>📍 Actual Type:</b> Residential<br>         <b>🤖 RF Prediction:</b> Residential<br>         <b>🗺️ K-Means Cluster:</b> 2<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 23.0%<br>         • Residential: 5.0%<br>         • Leisure: 72.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 11<br>         • Residential: 30<br>         • Leisure: 56<br>         • Service: 3<br>         • Parks: 1<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.78<br>         <b>⚡ Current Speed:</b> 28 km/h     </div>     </div>`)[0];
+                popup_f99baf245b042f4e35617274f155e07b.setContent(html_e070235e2df2776207ddce32da9d26b9);
+            
+        
+
+        circle_marker_2f23d41fd4d19ffb77273493ccba8250.bindPopup(popup_f99baf245b042f4e35617274f155e07b)
+        ;
+
+        
+    
+    
+            circle_marker_2f23d41fd4d19ffb77273493ccba8250.bindTooltip(
+                `<div>
+                     Kalyani Nagar - Residential
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4a23fb9b65bce9c36a1d60b86c1e86b4 = L.marker(
+                [18.5484, 73.9062],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_875330f767b84a03143839338d9df3b0 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: green; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Kalyani Nagar\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_4a23fb9b65bce9c36a1d60b86c1e86b4.setIcon(div_icon_875330f767b84a03143839338d9df3b0);
+            
+    
+            var circle_marker_bf9f3fd3aa82665758940607bc3961f2 = L.circleMarker(
+                [18.5314, 73.8446],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_4cd24412f9e6a9946373fee125127b76 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_184ae27812f9ad051a7f1392b83657b1 = $(`<div id="html_184ae27812f9ad051a7f1392b83657b1" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">FC Road Shopping</h4>         <hr>         <b>📍 Actual Type:</b> Leisure<br>         <b>🤖 RF Prediction:</b> Leisure<br>         <b>🗺️ K-Means Cluster:</b> 2<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 44.0%<br>         • Residential: 25.0%<br>         • Leisure: 31.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 30<br>         • Residential: 29<br>         • Leisure: 27<br>         • Service: 7<br>         • Parks: 1<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.63<br>         <b>⚡ Current Speed:</b> 12 km/h     </div>     </div>`)[0];
+                popup_4cd24412f9e6a9946373fee125127b76.setContent(html_184ae27812f9ad051a7f1392b83657b1);
+            
+        
+
+        circle_marker_bf9f3fd3aa82665758940607bc3961f2.bindPopup(popup_4cd24412f9e6a9946373fee125127b76)
+        ;
+
+        
+    
+    
+            circle_marker_bf9f3fd3aa82665758940607bc3961f2.bindTooltip(
+                `<div>
+                     FC Road Shopping - Leisure
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_21c9effda794dcb2ba3b1c3e17c06667 = L.marker(
+                [18.5314, 73.8446],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_24d18e59d52168c929494eaaa92bd420 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: red; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                FC Road Shoppin\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_21c9effda794dcb2ba3b1c3e17c06667.setIcon(div_icon_24d18e59d52168c929494eaaa92bd420);
+            
+    
+            var circle_marker_f35f463a9517def13ff4cd30b9ff8d16 = L.circleMarker(
+                [18.5196, 73.8553],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_66140f92804cb3f0ff0b4f2e345bed62 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_359f86014fd5dc9585ede75d19fb3f58 = $(`<div id="html_359f86014fd5dc9585ede75d19fb3f58" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Camp Leisure Zone</h4>         <hr>         <b>📍 Actual Type:</b> Leisure<br>         <b>🤖 RF Prediction:</b> Leisure<br>         <b>🗺️ K-Means Cluster:</b> 2<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 73.0%<br>         • Residential: 5.0%<br>         • Leisure: 22.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 22<br>         • Residential: 40<br>         • Leisure: 35<br>         • Service: 3<br>         • Parks: 0<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.77<br>         <b>⚡ Current Speed:</b> 20 km/h     </div>     </div>`)[0];
+                popup_66140f92804cb3f0ff0b4f2e345bed62.setContent(html_359f86014fd5dc9585ede75d19fb3f58);
+            
+        
+
+        circle_marker_f35f463a9517def13ff4cd30b9ff8d16.bindPopup(popup_66140f92804cb3f0ff0b4f2e345bed62)
+        ;
+
+        
+    
+    
+            circle_marker_f35f463a9517def13ff4cd30b9ff8d16.bindTooltip(
+                `<div>
+                     Camp Leisure Zone - Leisure
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_23c94040de79ecd76aca480c3f36badb = L.marker(
+                [18.5196, 73.8553],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_b43179f3ce5da3ec22c37861d2839372 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: red; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Camp Leisure Zo\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_23c94040de79ecd76aca480c3f36badb.setIcon(div_icon_b43179f3ce5da3ec22c37861d2839372);
+            
+    
+            var circle_marker_77e8e73353a99fa1c3e877cfa9409307 = L.circleMarker(
+                [18.5626, 73.9146],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_6aa83fb875a625d96a3b35524f7826dc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_26229b74604b8d5863bde1806d2dbb1b = $(`<div id="html_26229b74604b8d5863bde1806d2dbb1b" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Phoenix Market City</h4>         <hr>         <b>📍 Actual Type:</b> Leisure<br>         <b>🤖 RF Prediction:</b> Leisure<br>         <b>🗺️ K-Means Cluster:</b> 0<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 63.0%<br>         • Residential: 20.0%<br>         • Leisure: 17.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 13<br>         • Residential: 2<br>         • Leisure: 86<br>         • Service: 1<br>         • Parks: 1<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.74<br>         <b>⚡ Current Speed:</b> 26 km/h     </div>     </div>`)[0];
+                popup_6aa83fb875a625d96a3b35524f7826dc.setContent(html_26229b74604b8d5863bde1806d2dbb1b);
+            
+        
+
+        circle_marker_77e8e73353a99fa1c3e877cfa9409307.bindPopup(popup_6aa83fb875a625d96a3b35524f7826dc)
+        ;
+
+        
+    
+    
+            circle_marker_77e8e73353a99fa1c3e877cfa9409307.bindTooltip(
+                `<div>
+                     Phoenix Market City - Leisure
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7ecd9c316795e6c55803e70578c22144 = L.marker(
+                [18.5626, 73.9146],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_dfb41d3ecfacbb945ca1e380a1cea815 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: red; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Phoenix Market \n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_7ecd9c316795e6c55803e70578c22144.setIcon(div_icon_dfb41d3ecfacbb945ca1e380a1cea815);
+            
+    
+            var circle_marker_992895702f38f7dbf93393944f3632e2 = L.circleMarker(
+                [18.5379, 73.8922],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+        var popup_8e88ebc236f5a3c0cd79951cc036e9da = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ebb45f283ef9261e3343979f5bed8c86 = $(`<div id="html_ebb45f283ef9261e3343979f5bed8c86" style="width: 100.0%; height: 100.0%;">     <div style="font-family: Arial; width: 300px;">         <h4 style="margin-bottom: 10px;">Koregaon Park Cafes</h4>         <hr>         <b>📍 Actual Type:</b> Leisure<br>         <b>🤖 RF Prediction:</b> Leisure<br>         <b>🗺️ K-Means Cluster:</b> 1<br>         <hr>         <b>Prediction Confidence:</b><br>         • Office: 71.0%<br>         • Residential: 10.0%<br>         • Leisure: 19.0%<br>         <hr>         <b>📊 POI Counts:</b><br>         • Total: 100<br>         • Office: 6<br>         • Residential: 62<br>         • Leisure: 43<br>         • Service: 3<br>         • Parks: 2<br>         <hr>         <b>🚗 Traffic Ratio:</b> 0.80<br>         <b>⚡ Current Speed:</b> 20 km/h     </div>     </div>`)[0];
+                popup_8e88ebc236f5a3c0cd79951cc036e9da.setContent(html_ebb45f283ef9261e3343979f5bed8c86);
+            
+        
+
+        circle_marker_992895702f38f7dbf93393944f3632e2.bindPopup(popup_8e88ebc236f5a3c0cd79951cc036e9da)
+        ;
+
+        
+    
+    
+            circle_marker_992895702f38f7dbf93393944f3632e2.bindTooltip(
+                `<div>
+                     Koregaon Park Cafes - Leisure
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_67b014c2bde6a2e676240bcd588c4921 = L.marker(
+                [18.5379, 73.8922],
+                {
+}
+            ).addTo(map_8f112ae94a51c2436f214cb9f3822ca4);
+        
+    
+            var div_icon_21c5a56b43da0035b51499d824c28561 = L.divIcon({
+  "html": "\n            \u003cdiv style=\"font-size: 10px; color: white; background-color: red; \n                        padding: 2px 5px; border-radius: 3px; font-weight: bold;\n                        text-shadow: 1px 1px 2px black;\"\u003e\n                Koregaon Park C\n            \u003c/div\u003e\n        ",
+  "className": "empty",
+});
+        
+    
+                marker_67b014c2bde6a2e676240bcd588c4921.setIcon(div_icon_21c5a56b43da0035b51499d824c28561);
+            
+</script>
+</html>
